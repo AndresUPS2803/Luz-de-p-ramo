@@ -1,0 +1,280 @@
+/* Tipografías locales */
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../recursos/DMSans_400Regular.woff');
+}
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../recursos/DMSans_700Bold.woff');
+    font-weight: bold;
+}
+@font-face {
+    font-family: Cormorant;
+    src: url('../recursos/CormorantGaramond_400Regular.woff');
+}
+@font-face {
+    font-family: Cormorant;
+    src: url('../recursos/CormorantGaramond_400Regular_Italic.woff');
+    font-style: italic;
+}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+body {
+    background: #061525;
+    color: #fffaf1;
+    font-family: 'DM Sans', sans-serif;
+}
+
+#escena {
+    --acento: #ffedb6;
+    --margen: clamp(24px, 4.7vw, 96px);
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 320px;
+    overflow: hidden;
+    isolation: isolate;
+    user-select: none;
+}
+#escena.deDia { --acento: #ffdcac; }
+
+/* Capas del paisaje */
+.paisaje, .fondo, .paisaje::after, #lienzo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.paisaje { z-index: -2; }
+.fondo {
+    background-size: cover;
+    background-position: 60% 45%;
+}
+.noche { background-image: url('../recursos/noche.webp'); }
+.amanecer {
+    background-image: url('../recursos/amanecer.webp');
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+.deDia .amanecer { opacity: 1; }
+.paisaje::after {
+    content: '';
+    background: linear-gradient(180deg, #03102080, transparent 20%, transparent 70%, #020c1bdd),
+                linear-gradient(90deg, #01132b66, transparent 61%);
+}
+.bruma {
+    position: absolute;
+    top: 48%;
+    left: 16%;
+    width: 85%;
+    height: 24%;
+    background: radial-gradient(ellipse, #bcf4fc44, transparent 65%);
+    animation: deslizar 15s ease-in-out infinite alternate;
+}
+.deDia .bruma {
+    background: radial-gradient(ellipse, #fff8dd70, transparent 65%);
+    animation-duration: 9s;
+}
+#lienzo {
+    z-index: -1;
+    touch-action: none;
+    cursor: crosshair;
+}
+#lienzo:focus-visible { outline: 2px solid var(--acento); outline-offset: -5px; }
+#escena.enPausa #lienzo { cursor: default; }
+
+/* Encabezado y pie */
+header, footer {
+    position: absolute;
+    left: var(--margen);
+    right: var(--margen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+header { top: clamp(22px, 5.2vh, 64px); }
+footer { bottom: clamp(24px, 5.5vh, 66px); }
+.marca, .controles, .modos, button, #ayuda, #ayuda p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.marca {
+    font-size: .91rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0 1px 6px #0008;
+}
+.cristal {
+    background: #06152982;
+    border: 1px solid #ffffff5e;
+    border-radius: 50px;
+    backdrop-filter: blur(15px);
+    pointer-events: auto;
+}
+button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .97rem;
+    border-radius: 50px;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0 21px;
+    height: 46px;
+    transition: background .25s, color .25s, transform .25s;
+}
+button:hover { background: #334453d9; transform: translateY(-2px); }
+button:active { transform: scale(.95); }
+button:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+button svg, #ayuda svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#sonido { width: 46px; padding: 0; }
+#pausa { gap: 7px; }
+#pausa svg { width: 17px; fill: currentColor; stroke: none; }
+.play, .conSonido, .enPausa .barras, #sonido[aria-pressed=true] .sinSonido { display: none; }
+.enPausa .play, #sonido[aria-pressed=true] .conSonido { display: block; }
+.modos { gap: 2px; padding: 5px; }
+.modos button { height: 44px; }
+.modos [aria-pressed=true] {
+    color: #111e2c;
+    background: var(--acento);
+    font-weight: bold;
+}
+#ayuda { gap: 25px; font-size: .96rem; text-shadow: 0 1px 5px #000; }
+#ayuda p + p { border-left: 1px solid #fff6; padding-left: 25px; }
+#ayuda svg { color: var(--acento); }
+.tactil { display: none; }
+
+/* Composición tipográfica */
+.portada {
+    position: absolute;
+    top: 47%;
+    left: 8.6%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    text-shadow: 0 2px 22px #03132380;
+}
+.lugar {
+    font-size: .84rem;
+    letter-spacing: .29em;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0 2.7vh .5em;
+}
+h1 {
+    font: 400 clamp(80px, min(10.2vw, 17vh), 210px)/.81 Cormorant, Georgia, serif;
+    letter-spacing: -.055em;
+}
+em { color: var(--acento); }
+.ornamento {
+    display: flex;
+    align-items: center;
+    margin: 4.7vh 0 0 .5em;
+    gap: 12px;
+    color: var(--acento);
+}
+.ornamento::before, .ornamento::after {
+    content: '';
+    width: clamp(44px, 5vw, 100px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+}
+.ornamento::after { transform: rotate(180deg); }
+.ornamento svg {
+    width: 24px;
+    fill: currentColor;
+    animation: destello 3s ease-in-out infinite;
+}
+.deDia .ornamento svg { animation-duration: 1.9s; }
+.soloLector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#mensaje {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+}
+#mensaje:not(:empty) { padding: 8px 18px; background: #071425e6; border-radius: 22px; }
+
+/* Movimiento y pausa */
+@keyframes deslizar {
+    from { transform: translateX(-22%); opacity: .32; }
+    to { transform: translateX(18%); opacity: .96; }
+}
+@keyframes destello {
+    0%, 100% { transform: scale(.7) rotate(0); opacity: .62; }
+    50% { transform: scale(1.2) rotate(90deg); opacity: 1; }
+}
+.enPausa .bruma, .enPausa .ornamento svg { animation-play-state: paused; }
+.enPausa .amanecer { transition: none; }
+
+/* Pantallas pequeñas */
+@media (pointer: coarse) {
+    .raton { display: none; }
+    .tactil { display: inline; }
+}
+@media (max-width: 910px) {
+    #ayuda { gap: 12px; font-size: .9rem; }
+    #ayuda p + p { padding-left: 12px; }
+    .modos button { padding: 0 15px; }
+    .portada { left: 7%; }
+}
+@media (max-width: 800px) and (orientation: landscape) {
+    #ayuda { flex-direction: column; align-items: start; gap: 4px; }
+    #ayuda p + p { border: none; padding: 0; }
+}
+@media (orientation: portrait) {
+    .fondo { background-position: 65% 50%; }
+    .paisaje::after {
+        background: linear-gradient(180deg, #020e24ad, transparent 19%, transparent 28%, #00132962 50%, transparent 65%, #010a18a8 84%, #010a18fa),
+                    linear-gradient(90deg, #02122bab, transparent 81%);
+    }
+    .portada { top: 44%; left: 8%; }
+    h1 { font-size: clamp(72px, 18vw, 129px); }
+    footer { flex-direction: column; gap: 24px; }
+    .lugar { font-size: .76rem; margin-bottom: 2vh; }
+    .ornamento { margin-top: 3.5vh; }
+    #ayuda { font-size: .9rem; }
+}
+@media (max-width: 590px) {
+    #escena { --margen: 18px; }
+    header { top: 22px; }
+    footer { bottom: max(22px, env(safe-area-inset-bottom)); gap: 18px; }
+    .marca { font-size: .75rem; gap: 7px; letter-spacing: .15em; }
+    .marca img { width: 38px; height: 32px; }
+    .controles { gap: 7px; }
+    #sonido, #pausa { width: 43px; height: 43px; padding: 0; }
+    #pausa span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    #ayuda { gap: 13px; }
+    #ayuda p { flex: 1; max-width: 156px; line-height: 1.25; gap: 7px; }
+    #ayuda svg { flex: 0 0 20px; }
+    #ayuda p + p { padding-left: 13px; }
+    .modos button { padding: 0 17px; font-size: .92rem; }
+    .fondo { background-position: 68% 50%; }
+}
+@media (max-height: 540px) {
+    header { top: 10px; }
+    footer { bottom: 12px; }
+    h1 { font-size: 16vh; }
+    .lugar { font-size: .75rem; }
+    .ornamento { display: none; }
+    #ayuda { font-size: .85rem; }
+    .portada { top: 46%; }
+    .modos button { height: 37px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    button, .amanecer { transition: none; }
+}
