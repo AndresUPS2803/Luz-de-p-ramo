@@ -278,3 +278,19 @@ em { color: var(--acento); }
 @media (prefers-reduced-motion: reduce) {
     button, .amanecer { transition: none; }
 }
+
+/* Actividad 14: volumen y resplandor reactivo a las frecuencias */
+#escena { --pulso-audio: 0; }
+.volumen {
+    display: flex; align-items: center; gap: 8px; padding: 0 13px;
+    height: 46px; font-size: .78rem; white-space: nowrap;
+}
+.volumen input { width: 90px; margin: 0; accent-color: var(--acento); cursor: pointer; }
+.volumen input:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+#titulo em { text-shadow: 0 0 calc(var(--pulso-audio) * 42px) rgba(255, 221, 145, .85); }
+#escena.enPausa #titulo em { text-shadow: none; }
+@media (max-width: 590px) {
+    .volumen { height: 43px; padding: 0 9px; }
+    .volumen span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    .volumen input { width: clamp(45px, 13vw, 75px); }
+}
