@@ -5,9 +5,6 @@ const ctx = lienzo.getContext('2d');
 const pausa = document.querySelector('#pausa');
 const noche = document.querySelector('#noche');
 const amanecer = document.querySelector('#amanecer');
-const sonido = document.querySelector('#sonido');
-const ambiente = document.querySelector('#ambiente');
-const mensaje = document.querySelector('#mensaje');
 
 // Estado de la animación
 const luces = [];
@@ -89,18 +86,20 @@ function moverLuz(luz, paso) {
 }
 
 function dibujar() {
+    audioVisual.actualizar();
     ctx.clearRect(0, 0, ancho, alto);
     for (const luz of luces) {
         // Menos brillo detrás del título
         const sobreTexto = luz.x > portada.left && luz.x < portada.right &&
                            luz.y > portada.top && luz.y < portada.bottom;
-        ctx.globalAlpha = sobreTexto && encuentro.segundos <= 0 ? 0.22 : 1;
+        ctx.globalAlpha = (sobreTexto && encuentro.segundos <= 0 ? 0.22 : 1) * (1 - audioVisual.nivel.medios * 0.35);
         const brillo = 0.74 + 0.26 * Math.sin(tiempo * 2.2 + luz.fase);
-        const radio = luz.radio * brillo * (Math.min(ancho, alto) < 600 ? 0.66 : 1);
+        const radio = luz.radio * brillo * (1 + audioVisual.nivel.graves * 0.8) * (Math.min(ancho, alto) < 600 ? 0.66 : 1);
         const halo = ctx.createRadialGradient(luz.x, luz.y, 0, luz.x, luz.y, radio * 7);
         halo.addColorStop(0, '#fffde5');
         halo.addColorStop(0.12, deDia ? '#fffacf' : '#fffaaf');
-        halo.addColorStop(0.23, deDia ? '#ff963baf' : '#ffe15d99');
+        const intensidad = Math.round(153 + audioVisual.nivel.medios * 102).toString(16).padStart(2, '0');
+        halo.addColorStop(0.23, deDia ? '#ff963b' + intensidad : '#ffe15d' + intensidad);
         halo.addColorStop(1, deDia ? '#ff842200' : '#ffdc3800');
         ctx.fillStyle = halo;
         ctx.beginPath();
@@ -129,6 +128,7 @@ function abrirPaso(x, y) {
     puntero.x = x;
     puntero.y = y;
     puntero.activo = true;
+    audioVisual.paso(x, y);
 }
 
 function reunir(x, y) {
@@ -137,6 +137,7 @@ function reunir(x, y) {
     encuentro.y = y;
     encuentro.segundos = 2.6;
     puntero.activo = false;
+    audioVisual.reunir();
 }
 
 let inicioX, inicioY;
@@ -179,6 +180,7 @@ function actualizarPausa() {
     escena.classList.toggle('enPausa', enPausa);
     pausa.querySelector('span').textContent = enPausa ? 'Reanudar' : 'Pausar';
     cancelAnimationFrame(fotograma);
+    if (enPausa) audioVisual.reiniciarVisual();
 
     if (!enPausa) {
         anterior = performance.now();
@@ -195,7 +197,7 @@ pausa.addEventListener('click', alternarPausa);
 
 // Teclado
 document.addEventListener('keydown', (evento) => {
-    if (evento.target.closest('button')) return;
+    if (evento.target.closest('button, input')) return;
     if (evento.code === 'Space') {
         evento.preventDefault();
         if (!evento.repeat) alternarPausa();
@@ -212,24 +214,7 @@ lienzo.addEventListener('keydown', (evento) => {
     if (evento.key === 'ArrowRight') puntero.x = Math.min(ancho, puntero.x + 35);
     if (evento.key === 'ArrowUp') puntero.y = Math.max(0, puntero.y - 35);
     if (evento.key === 'ArrowDown') puntero.y = Math.min(alto, puntero.y + 35);
-});
-
-// Sonido opcional
-sonido.addEventListener('click', async () => {
-    try {
-        if (ambiente.paused) {
-            ambiente.volume = 0.52;
-            await ambiente.play();
-        } else {
-            ambiente.pause();
-        }
-        sonido.setAttribute('aria-pressed', !ambiente.paused);
-        sonido.title = ambiente.paused ? 'Activar sonido' : 'Silenciar';
-        sonido.setAttribute('aria-label', sonido.title);
-    } catch {
-        mensaje.textContent = 'No se pudo reproducir el audio.';
-        setTimeout(() => mensaje.textContent = '', 3500);
-    }
+    audioVisual.paso(puntero.x, puntero.y);
 });
 
 // Inicio
