@@ -7,6 +7,7 @@
     <title>Luz de páramo · Horizontes</title>
     <link rel="icon" href="recursos/marca.svg">
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/sonido.js" defer></script>
     <script src="js/luces.js" defer></script>
 </head>
 <body>
@@ -30,13 +31,14 @@
             </div>
 
             <div class="controles">
-                <button id="sonido" class="cristal" type="button" aria-label="Activar sonido" title="Activar sonido" aria-pressed="false">
+                <button id="sonido" class="cristal" type="button" aria-label="Reproducir sonido" title="Reproducir sonido" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 9h4l5-4v14l-5-4H3Z"/>
                         <path class="sinSonido" d="m16 10 5 5m0-5-5 5"/>
                         <path class="conSonido" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
                     </svg>
                 </button>
+                <label class="volumen cristal" for="volumen"><span>Volumen</span><input id="volumen" type="range" min="0" max="100" value="52" aria-label="Volumen" aria-valuetext="52%"></label>
                 <button id="pausa" class="cristal" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path class="barras" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
