@@ -1,6 +1,6 @@
 # Luz de páramo
 
-**Andrés Sanmartín · Actividad 13 · Creative Motion Experience**
+**Andrés Sanmartín · Actividad 14 · Creative Sound Experience**
 
 ## Abrir el proyecto
 
@@ -70,3 +70,13 @@ Wide widescreen 16:9 full bleed LANDSCAPE, one compelling atmospheric fine-art g
 Conserva el encuadre y las montañas de la laguna. Cambia la noche por un amanecer con luz dorada, nubes de color durazno y un reflejo cálido sobre el agua. Mantén la ladera izquierda en sombra.
 Edit this exact illustrated landscape into a glorious sunrise in the very same art style, edges, marks, scale and camera angle. This is the matching second frame of a crossfade, preserve all the landscape silhouettes and foreground shapes as faithfully as possible. No stars, no moon. Put a smaller brilliant golden sun just above the far horizon on the right (at x=70%, y=36%), reflect it directly below in a vertical trail of glitter on the water. Gentle rays of light catch on the peach mist and the tall grasses, contrast a beautiful rose-coral apricot sky and luminous golden clouds with the many layers of dark indigo and atmospheric purple distant mountains; cool, mauve blue and copper water. Keep dark navy shadows on the left. Vivid, dreamy and tranquil. Same resolution, preserve 16:9. No lettering, additional objects, animals or people.
 
+
+## Actividad 14 · Identidad sonora (Ruta A)
+
+- Se conserva la pista ambiental original `recursos/laguna.mp3`, sintetizada para el proyecto anterior, según su documentación. No se incorporó audio de terceros. La pista original no tiene licencia externa identificada en el README.
+- Los dos efectos son síntesis original mediante Web Audio API: un soplo tonal descendente al abrir paso y tres notas ascendentes al reunir las luces. No necesitan archivos ni descargas externas.
+- El botón de sonido activa o pausa toda la experiencia sonora; el control de volumen regula la música y efectos. El movimiento tiene su propia pausa.
+- `js/sonido.js` crea un AudioContext, un AnalyserNode y un GainNode. La música y los efectos pasan por el analizador y el control de volumen. Los graves (40–250 Hz) cambian el radio de las luces; los medios (250–2500 Hz) modulan su intensidad. CSS usa la variable --pulso-audio para el resplandor del título.
+- Los efectos tienen límites de repetición (700 ms al abrir paso y 450 ms al reunir), y no suenan con el audio apagado.
+- Para analizar el audio, abre el sitio en GitHub Pages o sirve la carpeta mediante HTTP local (por ejemplo, `python -m http.server 8000`). El protocolo file:// puede impedir que Web Audio analice una pista local.
+- Pruebas manuales recomendadas: iniciar en silencio, activar sonido, mover cursor, hacer clic, comparar tamaño/brillo, variar volumen, silenciar y comprobar las animaciones, cambiar de ambiente y probar teclado y pantalla pequeña.
